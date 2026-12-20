@@ -1146,6 +1146,106 @@ button,.btn,.navitem,.tab{transition:all .28s var(--spring)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="antheo-scrolltide-adaptations">
+/* Living Storybook — final override layer; intentionally follows every legacy style block. */
+:root{
+ --navy:#101D2B!important;--navy-2:#172A3B!important;--ink:#F5F0E6!important;
+ --muted:#B0BDB5!important;--faint:#87978F!important;--forest:#243D3A!important;
+ --forest-2:#34534A!important;--meadow:#8FA995!important;--mist:#D5DCCF!important;
+ --paper:#F2EBDD!important;--paper-2:#E8DFCD!important;--card:#1A2D3B!important;
+ --sage:#A9C4A5!important;--brass:#D7B77B!important;--sunset:#D7B77B!important;
+ --growth:#87B28B!important;--growth-on:#B9D3B4!important;--loss:#D68F7F!important;
+ --loss-on:#F1B4A6!important;--line:rgba(231,226,210,.15)!important;
+ --field-edge:rgba(231,226,210,.24)!important;
+ --serif:"Instrument Serif",Georgia,"Times New Roman",serif!important;
+ --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ --r-sm:10px!important;--r-md:16px!important;--r-lg:22px!important;--r-xl:28px!important;
+ --spring:cubic-bezier(.22,1,.36,1)!important;
+}
+html,body{background:#101D2B!important;color:#F5F0E6}
+body{overflow-x:hidden;background-image:radial-gradient(ellipse at 82% 4%,rgba(215,183,123,.075),transparent 31%),radial-gradient(ellipse at 8% 42%,rgba(90,132,112,.09),transparent 38%)}
+#root{min-height:100dvh;overflow-x:clip}
+.pane{overflow-x:clip}
+.page{background:#F2EBDD;color:#17243D;box-shadow:0 -14px 42px rgba(2,12,18,.24)}
+.pagehead{background:#172A3B!important;box-shadow:0 0 0 100vmax #172A3B!important;color:#F5F0E6!important}
+.pagehead h1,.pagehead p,.pagehead .crumb{color:#F5F0E6}
+.pagehead h1,.pagehead h1 .serif,.hero .k,.sec h2,.serif{font-family:var(--serif)!important;font-weight:400!important}
+.pagehead h1{font-size:clamp(34px,8vw,44px);line-height:1.02;letter-spacing:-.035em}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:-28px -20px -38px;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(215,183,123,.035) 18px,transparent 20px 37px);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 75%,transparent)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:-60px -40px -70px;pointer-events:none;background:radial-gradient(ellipse at var(--story-x,72%) var(--story-y,38%),rgba(169,196,165,.13),transparent 42%);opacity:.9}
+.hero .big{font-weight:400!important;letter-spacing:-.045em}
+.page .card,.page .metric,.page .tile,.page .method,.page .insight,.page .dcard{border-radius:18px}
+.card{background:#1A2D3B!important;border:1px solid rgba(231,226,210,.15)!important;box-shadow:0 12px 34px rgba(2,12,18,.18)!important}
+.card.navy,.card.forest,.sheet.dark,.firstday.insight{background:#172A3B!important;border-color:rgba(215,183,123,.17)!important}
+.card.forest,.method.m2{background:#243D3A!important}
+.method{border:1px solid rgba(231,226,210,.14)!important;border-radius:18px!important;box-shadow:none!important}
+.btn{border-radius:14px!important;box-shadow:none!important;transition:transform .28s var(--spring),background .28s ease,border-color .28s ease!important}
+.btn:active,button:active{transform:scale(.975)}
+.btn.forest,.btn.primary,.btn.main,.btn.solid{background:#A9C4A5!important;color:#101D2B!important}
+.btn.light,.btn.ivory{background:#F2EBDD!important;color:#17243D!important}
+input,textarea,select,.inp{border-radius:13px}
+.field{border-radius:15px}
+.rec{min-height:62px}
+.att{gap:14px;padding:17px 0}
+.att .pri{letter-spacing:.01em}
+.att .pri.urgent{background:rgba(214,143,127,.17)!important;color:#F1B4A6!important;border:1px solid rgba(214,143,127,.28)}
+/* Vellum: paper folders, layered but still functional cards. */
+.pane.business .card,.pane.shop .card,.pane.report .card{position:relative;isolation:isolate;overflow:hidden}
+.pane.business .card::before,.pane.shop .card::before,.pane.report .card::before{content:"";position:absolute;z-index:-1;inset:0 auto auto 16px;width:56px;height:8px;border-radius:0 0 7px 7px;background:rgba(215,183,123,.22);opacity:.8}
+.pane.business .card:has(button):hover,.pane.shop .card:has(button):hover,.pane.report .card:has(button):hover{border-color:rgba(169,196,165,.38)!important;transform:translateY(-2px)}
+/* Swell: slow water-like light current, not a music-player metaphor. */
+.orb{position:relative;isolation:isolate;overflow:visible}
+.orb::before{content:"";position:absolute;inset:-12px;border:1px solid rgba(215,183,123,.35);border-radius:50%;animation:antheoTide 5.5s ease-in-out infinite;pointer-events:none}
+.orb::after{content:"";position:absolute;inset:-23px;border:1px solid rgba(169,196,165,.16);border-radius:50%;animation:antheoTide 5.5s ease-in-out -2.7s infinite;pointer-events:none}
+@keyframes antheoTide{0%,100%{transform:scale(.92);opacity:.18}50%{transform:scale(1.08);opacity:.7}}
+/* Rime: frost is reserved for urgent, evidence-backed attention. */
+.att:has(.pri.urgent)::after{content:"";position:absolute;inset:4px 0;border-radius:14px;pointer-events:none;opacity:.45;background:repeating-linear-gradient(128deg,transparent 0 13px,rgba(169,196,165,.07) 14px,transparent 15px 27px);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent)}
+/* Inlet: liquid active tab that travels between destinations. */
+.nav3{background:rgba(16,29,43,.96)!important;border:1px solid rgba(215,183,123,.19)!important;border-radius:24px!important;box-shadow:0 18px 50px rgba(2,12,18,.34)!important;backdrop-filter:blur(16px)}
+.nav3 .tab{color:rgba(245,240,230,.52)!important}
+.nav3 .tab.on{color:#F5F0E6!important}
+.nav3 .tab.on::before{content:"";position:absolute;inset:7px 10px 8px;border-radius:16px;background:rgba(169,196,165,.12);border:1px solid rgba(169,196,165,.12);z-index:-1;animation:antheoInlet .34s var(--spring) both}
+.nav3 .tab.on::after{background:#D7B77B!important;width:5px!important;height:5px!important;border-radius:50%!important;bottom:4px!important}
+.nav3 .logtab .lplus{background:#D7B77B!important;color:#101D2B!important;box-shadow:0 5px 18px rgba(215,183,123,.24)!important}
+@keyframes antheoInlet{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+/* Fluted Glass: restrained ribbed lens over the illustrated world. */
+#world{position:relative}
+#world::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.2;background:repeating-linear-gradient(90deg,rgba(215,183,123,.08) 0 1px,transparent 1px 8px);mask-image:linear-gradient(180deg,#000,transparent 72%)}
+/* Mull: assistant orb doubles as a quiet state indicator. */
+.sheet.dark:has(.orbwrap) .orbwrap{position:relative}
+.sheet.dark:has(.orbwrap) .orb{box-shadow:0 0 0 9px rgba(169,196,165,.09),0 18px 54px rgba(215,183,123,.16)!important}
+.sheet.dark:has(.orbwrap) .orb::before{border-color:rgba(215,183,123,.45)}
+/* Spacing and responsive repair pass. */
+.sec{gap:10px;row-gap:6px;flex-wrap:wrap}
+.page>.sec{margin-top:26px}
+.page>.sec:first-child{margin-top:8px}
+.page .card,.page .metric,.page .method,.page .insight{min-width:0}
+.page p{overflow-wrap:anywhere}
+.pane .row,.pane .prow{min-width:0;flex-wrap:wrap}
+.pane .btn{min-height:44px}
+.pane .seg button,.pane .rseg button,.pane .chips button{min-height:44px}
+.pane .field,.pane .inp{max-width:100%;min-width:0}
+@media(max-width:390px){
+ .page{padding-left:14px;padding-right:14px}
+ .hero{margin-left:16px;margin-right:16px;width:calc(100% - 32px)}
+ .hero .big{font-size:clamp(38px,12vw,52px);letter-spacing:-1.8px}
+ .pagehead{padding-left:16px;padding-right:16px}
+ .nav3{width:calc(100% - 20px)!important}
+ .nav3 .logtab{flex-basis:76px!important}
+ .sec{align-items:flex-start}
+}
+@media(max-width:340px){
+ .nav3 .tab{font-size:10px!important}
+ .nav3 .logtab{flex-basis:64px!important}
+ .page{padding-left:12px;padding-right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .orb::before,.orb::after,.nav3 .tab.on::before{animation:none!important}
+ .btn,.card,.tab{transition:none!important}
+}
+</style>
 </head>
 <style>
 /* ===== v4 full-bleed editorial layer (16 Dec plan v3): square geometry, type as architecture, semantic colour =====
@@ -7812,4 +7912,38 @@ ACT.rcpt29 = el => { const id = el.dataset.v;
   morph(el, () => { UI.qcClose(true); UI.tab = 'log'; UI.logHist = false; UI.render(); const row = document.querySelector(`.pane [data-a="record"][data-v="${CSS.escape(id)}"]`); if (row) { row.scrollIntoView({ block: 'center' }); row.classList.add('hl30'); setTimeout(() => row.classList.remove('hl30'), 1200); } }, `.pane [data-a="record"][data-v="${CSS.escape(id)}"]`, 'rcpt30'); };
 document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.dataset && ev.target.dataset.a === 'fig29') { ev.preventDefault(); ACT.fig29(ev.target); } });
 })();
+
+/* Scrolltide-inspired interaction layer — visual-only; no changes to business records. */
+(function(){
+ 'use strict';
+ const root=document.getElementById('root');
+ if(!root || window.__antheoStoryMotion) return;
+ window.__antheoStoryMotion=true;
+ const reduce=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let raf=0;
+ const decorate=()=>{
+   const nav=root.querySelector('.nav3');
+   if(nav){
+     nav.querySelectorAll('.tab').forEach(t=>{
+       const active=t.classList.contains('on');
+       t.setAttribute('data-active',active?'true':'false');
+     });
+   }
+   root.querySelectorAll('.att .pri.urgent').forEach(n=>n.closest('.att')?.classList.add('story-frost'));
+   root.querySelectorAll('.pane.business .card,.pane.shop .card,.pane.report .card').forEach(n=>n.classList.add('story-folder'));
+ };
+ const observer=new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;decorate();});});
+ observer.observe(root,{childList:true,subtree:true});
+ decorate();
+ document.addEventListener('pointermove',e=>{
+   if(reduce() || !e.isPrimary) return;
+   const hero=document.querySelector('.pane.today .hero');
+   if(!hero)return;
+   const r=hero.getBoundingClientRect();
+   hero.style.setProperty('--story-x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');
+   hero.style.setProperty('--story-y',Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%');
+ },{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){root.querySelectorAll('.orb').forEach(n=>n.style.animationPlayState='paused');}else{root.querySelectorAll('.orb').forEach(n=>n.style.animationPlayState='');}});
+})();
+
 </script></body></html>
