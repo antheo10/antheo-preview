@@ -9,16 +9,16 @@ const pass = message => console.log(`PASS: ${message}`);
 if (!/^<!doctype html>/i.test(html.trimStart())) fail('index.html must begin with a doctype');
 else pass('HTML doctype');
 
-if (!/<html\\b[^>]*\\blang=["'][a-z]{2}(?:-[A-Z]{2})?["']/i.test(html)) fail('html lang attribute is missing');
+if (!/<html\b[^>]*\blang=["'][a-z]{2}(?:-[A-Z]{2})?["']/i.test(html)) fail('html lang attribute is missing');
 else pass('document language');
 
-if (!/<meta\\s+name=["']viewport["'][^>]*>/i.test(html)) fail('viewport meta tag is missing');
+if (!/<meta\s+name=["']viewport["'][^>]*>/i.test(html)) fail('viewport meta tag is missing');
 else pass('responsive viewport');
 
-if (!/<title>[^<]+<\\/title>/i.test(html)) fail('document title is missing');
+if (!/<title>[^<]+<\/title>/i.test(html)) fail('document title is missing');
 else pass('document title');
 
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
 if (scripts.length !== 1) fail(`expected one inline application script, found ${scripts.length}`);
 else {
   try {
@@ -29,7 +29,7 @@ else {
   }
 }
 
-const styles = [...html.matchAll(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/gi)];
+const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)];
 if (!styles.length) fail('no inline styles found');
 else pass(`${styles.length} inline style blocks found`);
 
@@ -40,7 +40,7 @@ function balancedCss(source) {
     if (comment) { if (c === '*' && n === '/') { comment = false; i++; } continue; }
     if (quote) {
       if (escaped) { escaped = false; continue; }
-      if (c === '\\\\') { escaped = true; continue; }
+      if (c === '\\') { escaped = true; continue; }
       if (c === quote) quote = '';
       continue;
     }
