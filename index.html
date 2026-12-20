@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17243D"><title>Antheo v3 preview</title>
+<meta name="theme-color" content="#17243D"><title>Antheo — The Living Storybook</title>
 <meta name="claude:search" content="Antheo is a mobile finance app prototype for small shop owners that puts weekly and monthly profit first, with margin beneath and revenue and expenses on tap. Owners log sales, purchases, costs and waste, then read a Today view, a Report with day, week, month or custom periods and charts, and an Advice deck. It uses a flat bold editorial look in navy, ivory and brass with a geometric storefront. Similar to a simple bookkeeping or profit tracker app.">
 
 <style>/* DM Sans + Instrument Serif, embedded so the type never falls back (SIL Open Font License) */
@@ -1102,7 +1102,51 @@ input,select,textarea,.inp{font-size:16px!important}
 .advseg button{padding:0 4px;white-space:nowrap;font-size:13px}
 .dmeta{font-size:13px;line-height:18px;color:var(--muted);font-weight:500}
 .dmeta b{font-weight:700}.dmeta b.storm{color:var(--loss)}.dmeta b.sun{color:var(--sunset-ink)}.dmeta b.cloud{color:#4A5674}
-</style></head>
+</style><style id="antheo-living-storybook">
+:root{
+ --navy:#101D2B;--navy-2:#172A3B;--navy-glass:rgba(16,29,43,.92);
+ --ink:#F5F0E6;--muted:#B0BDB5;--faint:#87978F;
+ --forest:#243D3A;--forest-2:#34534A;--meadow:#8FA995;--mist:#D5DCCF;
+ --paper:#F2EBDD;--paper-2:#E8DFCD;--card:#1A2D3B;
+ --sage:#A9C4A5;--brass:#D7B77B;--sunset:#D7B77B;--lamp:#E9D5A7;
+ --growth:#87B28B;--growth-on:#B9D3B4;--loss:#D68F7F;--loss-on:#F1B4A6;
+ --line:rgba(231,226,210,.15);--line-dk:rgba(231,226,210,.18);--field-edge:rgba(231,226,210,.24);
+ --on:#F5F0E6;--on-muted:rgba(245,240,230,.72);--on-faint:rgba(245,240,230,.48);
+ --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--display:"DM Sans",system-ui,sans-serif;
+ --r-sm:10px;--r-md:16px;--r-lg:22px;--r-xl:28px;
+ --shadow:0 12px 34px rgba(2,12,18,.22);--shadow-lg:0 28px 80px rgba(2,12,18,.38);
+ --spring:cubic-bezier(.22,1,.36,1);
+}
+html,body{background:#101D2B;color:#F5F0E6}
+body{background-image:radial-gradient(ellipse at 84% 4%,rgba(215,183,123,.09),transparent 29%),radial-gradient(ellipse at 8% 38%,rgba(90,132,112,.11),transparent 35%)}
+#world,#world.band{background:#101D2B}
+.card,.panel,.tile,.sheet,.modal,.popover,.menu,.record,.insight,.metric,.field,.inputwrap{border-radius:var(--r-lg)}
+.card{background:#1A2D3B;border:1px solid var(--line);box-shadow:var(--shadow)}
+.card.navy,.card.forest,.sheet.dark,.firstday.insight{background:#172A3B;border:1px solid rgba(215,183,123,.16);box-shadow:var(--shadow)}
+.card.forest{background:#243D3A}
+.method{background:#172A3B;border:1px solid var(--line);border-radius:18px;box-shadow:none}
+.method.m2{background:#243D3A}.method.m3{background:#D7B77B;color:#101D2B}
+.askbar{background:#172A3B;border:1px solid var(--line);border-radius:20px}
+.veil{background:#F2EBDD;color:#17243D}
+.btn{border-radius:14px;box-shadow:none;transition:transform .28s var(--spring),background .28s ease,box-shadow .28s ease}
+.btn:active,button:active{transform:scale(.975)}
+.btn.primary,.btn.main,.btn.solid{background:#A9C4A5;color:#101D2B}
+.btn.primary:hover,.btn.main:hover,.btn.solid:hover{box-shadow:0 8px 24px rgba(169,196,165,.2)}
+input,textarea,select{border-radius:13px}
+h1,h2,h3,.serif,.display,.hero-title,.welcome-title{font-family:var(--serif);letter-spacing:-.025em}
+h1,h2,.hero-title,.welcome-title{font-weight:400}
+button,.btn,.navitem,.tab{transition:all .28s var(--spring)}
+.card,.insight,.record,.metric,.method{transition:transform .38s var(--spring),border-color .3s ease,box-shadow .3s ease}
+.card:active,.insight:active,.record:active{transform:translateY(1px)}
+@keyframes storyRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes storyGlow{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:.9;transform:translateY(-5px)}}
+@media(prefers-reduced-motion:no-preference){
+ #root>*{animation:storyRise .65s var(--spring) both}
+ .welcome::after,.hero::after,.story-scene::after{animation:storyGlow 7s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <style>
 /* ===== v4 full-bleed editorial layer (16 Dec plan v3): square geometry, type as architecture, semantic colour =====
    green = profit / gain / opportunity, yellow = be careful, red = loss or something that will cost money. Always paired with words. */
