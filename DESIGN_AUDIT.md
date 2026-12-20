@@ -17,13 +17,13 @@ Scope: static source inspection of `index.html`; a real-browser visual and inter
 |---|---|---|
 | CSS architecture | 56 style blocks and a large append-only override history. There are 625 `!important` declarations. This is the main source of future styling drift. | High |
 | Typography | Legacy font aliases include Instrument Serif, DM Sans, Gloock, and Jost. The final quality layer maps the legacy aliases back to the two-family system. | Fixed in preview |
-| Interaction | 306 interactive controls and 96 explicit `aria-label` attributes were found by static scan. This is not proof that all remaining controls have accessible names; browser/accessibility-tree review is still needed. | High |
+| Interaction | 306 interactive controls and 96 explicit `aria-label` attributes were found by static scan. Dispatch is delegated through `ACT` plus dedicated submit/change handlers. This is not proof that all remaining controls have accessible names; browser/accessibility-tree review is still needed. | High |
 | Mobile | Some controls are styled below the recommended 44px target and inputs need a consistent 16px floor. A final interaction layer now reinforces these requirements. | Improved |
 | Persistence | The primary adapter stores business operations in browser `localStorage`. An optional host integration (`window.claude.use('user')` and `window.claude.use('db')`) can load and sync operation records and the business registry when the host SDK is available. Without that host capability, the app remains local to the browser. This is not a general-purpose authenticated backend contract, and conflict handling, authorization boundaries, backup guarantees, and production recovery still need verification. | Conditional capability; production gap |
 | AI | The optional LLM is explicitly set to `null`. Ask currently falls back to deterministic business-engine answers. Do not market this prototype as having a live LLM assistant. | Product/backend gap |
 | Voice | Capture uses browser `SpeechRecognition` / `webkitSpeechRecognition`. Availability and recognition quality depend on the browser; there is no MediaRecorder upload pipeline in this file. Typed entry remains necessary. | Product/backend gap |
 | Language | The account/settings copy says Indonesian is planned; the interface is currently English-first. | Product gap |
-| Deployment | A GitHub Actions Pages workflow (`.github/workflows/deploy-pages.yml`) is active and deploys the repository root on pushes to `main`. The workflow run for the initial quality-pass commit was cancelled by a later push; the run for the audit commit completed successfully. Subsequent commits must be checked independently. | Verified workflow; monitor latest run |
+| Deployment | GitHub Pages deploys the repository root on pushes to `main`. The latest verified deploy run before the final copy correction completed successfully; each later commit is checked against its own workflow run. | Active |
 | QA | Source inspection does not replace rendering the app at mobile/desktop sizes or testing every flow in a browser. | Required |
 
 ## Product gaps to close before production
@@ -36,6 +36,10 @@ Scope: static source inspection of `index.html`; a real-browser visual and inter
 6. **Receipt capture:** define image/PDF intake, OCR/extraction, duplicate detection, line-item correction, and reconciliation states if receipt capture is in the product scope.
 7. **Operational resilience:** handle offline/slow network, retries, duplicate submissions, conflicts, and device changes.
 8. **Automated verification:** add unit tests for financial calculations and business rules, plus browser tests for onboarding, voice/typed capture, record correction, outlet switching, reports, and export/import.
+
+## Automated source checks
+
+A dependency-free Node validator now checks the HTML shell, document metadata, inline JavaScript syntax, CSS block balance, typography aliases, and reduced-motion support. It runs on pushes and pull requests through `.github/workflows/quality.yml`. The validator passed on commit `7c1f26f705414cd68bf5073fb1a755feeb93bf82`; the subsequent copy-only change must pass its own run before being considered verified.
 
 ## Browser finish gate
 
@@ -54,3 +58,10 @@ The GitHub Pages deployment workflow is configured. A successful deployment run 
 - The preview contains a receipt camera/upload surface, but its own source describes receipt reading as simulated. Do not describe this as production OCR.
 - Voice uses browser SpeechRecognition and preserves typed alternatives; actual support varies by browser and device.
 - A source-only pass cannot certify visual spacing, clipping, contrast, runtime exceptions, screen-reader announcements, or successful end-to-end data flows. Those require a real browser and representative test data.
+
+
+## Final copy and state clarity pass
+
+- The prototype tester copy now distinguishes browser-local storage from the optional private account sync available in a supported host. It no longer says that nothing is shared in all cases.
+- Receipt image intake remains explicitly labelled as a simulation; the photo is displayed while a sample receipt is used to demonstrate the review flow.
+- Subscription plan switching remains a prototype simulation in the tester area, not billing or entitlement enforcement.
