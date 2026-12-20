@@ -1254,6 +1254,82 @@ input,textarea,select,.inp{border-radius:13px}
 .nav3 .tab{isolation:isolate}
 .nav3 .tab.on::before{z-index:-1}
 </style>
+
+<style id="antheo-quality-pass">
+/*
+  Antheo quality pass · 20 Dec 2026
+  Preserve the illustrated shop world and existing screen compositions.
+  This layer only resolves legacy font aliases and strengthens interaction quality.
+*/
+:root {
+  /* One type system: Instrument Serif for editorial/display voice, DM Sans for UI. */
+  --cover: var(--serif) !important;
+  --jost: var(--sans) !important;
+  --display: var(--sans) !important;
+}
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--sans);
+}
+button,
+a,
+[role="button"],
+input,
+select,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(215, 183, 123, .18);
+}
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
+}
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+:where(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--brass, #D7B77B);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--navy, #101D2B);
+}
+:where(.btn, .tab, .glassbtn, .avatar, .askpill, .mic, .back, .skip, .bx) {
+  min-height: 44px;
+}
+:where(.glassbtn, .avatar, .mic, .bx, button:has(> svg:only-child)) {
+  min-width: 44px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(button, a, [role="button"]) {
+    transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (forced-colors: active) {
+  :where(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+}
+</style>
+
 </head>
 <style>
 /* ===== v4 full-bleed editorial layer (16 Dec plan v3): square geometry, type as architecture, semantic colour =====
