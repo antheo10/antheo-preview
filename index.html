@@ -1246,6 +1246,14 @@ input,textarea,select,.inp{border-radius:13px}
  .btn,.card,.tab{transition:none!important}
 }
 </style>
+<style id="antheo-storybook-contrast-fix">
+.page{--ink:#17243D!important;--muted:#59685F!important;--faint:#77867B!important;--line:#D9D4C7!important;color:#17243D!important}
+.page .card,.page .metric,.page .tile,.page .insight,.page .dcard{background:#F8F3E8!important;color:#17243D!important;border-color:#D9D4C7!important}
+.page .card.navy,.page .card.forest,.page .card.dark,.page .insight.dark{background:#172A3B!important;color:#F5F0E6!important;border-color:rgba(215,183,123,.2)!important}
+.page .card.navy *, .page .card.forest *, .page .card.dark *, .page .insight.dark *{color:inherit}
+.nav3 .tab{isolation:isolate}
+.nav3 .tab.on::before{z-index:-1}
+</style>
 </head>
 <style>
 /* ===== v4 full-bleed editorial layer (16 Dec plan v3): square geometry, type as architecture, semantic colour =====
