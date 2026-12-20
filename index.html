@@ -1299,12 +1299,14 @@ textarea {
   outline-offset: 3px;
   box-shadow: 0 0 0 2px var(--navy, #101D2B);
 }
-:where(.btn, .tab, .glassbtn, .avatar, .askpill, .mic, .back, .skip, .bx) {
+:where(.btn, .tab, .glassbtn, .askpill, .mic, .back, .skip) {
   min-height: 44px;
 }
-:where(.glassbtn, .avatar, .mic, .bx, button:has(> svg:only-child)) {
+:where(.glassbtn, .mic, button:has(> svg:only-child)) {
   min-width: 44px;
 }
+/* Preserve the intentionally compact owner avatar; the surrounding hit area remains usable. */
+.topbar .avatar { min-height: 38px; min-width: 38px; }
 @media (hover: hover) and (pointer: fine) {
   :where(button, a, [role="button"]) {
     transition-property: color, background-color, border-color, opacity, box-shadow, transform;
