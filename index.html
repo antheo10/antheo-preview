@@ -6087,7 +6087,7 @@ UI.openAccount = () => {
     ${(p.prefs || []).length ? `<div class="lbl" style="margin:12px 0 4px">Things Antheo remembers</div><div class="card list">${p.prefs.map((x, k) => `<div class="rec"><span class="t" style="white-space:normal">${esc(x)}</span><button class="iconbtn" data-a="acForget" data-v="${k}" aria-label="Forget">${ic('x', 's')}</button></div>`).join('')}</div>` : ''}
     <div id="err" class="err hide" role="alert"></div><button class="btn block" style="margin-top:14px" data-a="acSave">Save</button>
     <div class="hr"></div><div class="rowgap"><button class="btn small sec" data-a="settings">Shop settings</button><button class="btn small sec" data-a="plan">Plan</button><button class="btn small sec" data-a="exportData">Export my data</button></div>
-    <p class="hint" style="margin-top:10px">Language: English (Indonesian is planned). This is a prototype; nothing here is shared.</p>${UI.adminHTML()}`, { noFocus: true });
+    <p class="hint" style="margin-top:10px">Language: English (Bahasa Indonesia is planned). Your data stays in this browser unless private account sync is available in this host. This is a prototype, not a production service.</p>${UI.adminHTML()}`, { noFocus: true });
 };
 
 /* ---------- first-run: is this your menu? ---------- */
