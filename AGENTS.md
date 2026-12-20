@@ -25,3 +25,9 @@ Read `DESIGN.md` before changing any interface.
 - Check that the same business object and number remain consistent when navigating between screens.
 - Check console errors and critical interactions in a real browser before claiming visual QA is complete.
 - Record unresolved product/backend gaps in `DESIGN_AUDIT.md`; do not disguise them with UI.
+
+
+## Automated source validation
+- Run `node scripts/validate-preview.mjs` after every source change.
+- The GitHub Actions quality workflow runs this check on pushes and pull requests.
+- A passing source check is not a substitute for browser-based visual and interaction QA.
