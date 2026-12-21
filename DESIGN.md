@@ -106,3 +106,14 @@ A screen is not finished because it is attractive in isolation. It must pass the
 - **States:** empty, partial, loading, error, success, disabled and focus states are designed, not improvised.
 - **Phone QA:** inspect 320, 360, 390 and 430 CSS-pixel widths; check safe areas, keyboard, scrolling, sticky navigation, and long business/product names.
 - **Restraint:** remove any ornament that does not reinforce the shop storyworld or explain a business state.
+
+## Cinematic material pass
+
+The cinematic reference informs material and interaction craft, not a replacement brand identity. The implementation keeps the existing midnight/ivory shop storyworld and business-first hierarchy.
+
+- Atmosphere stays in the scene and shell: restrained ambient light, soft depth, and a translucent top bar.
+- Translucency is selective: bottom navigation, contextual controls, and the Ask composer. Reading surfaces remain legible and primarily opaque.
+- Navy financial surfaces use quiet layered depth and a fine inner highlight; flat reading cards retain their paper character.
+- The Today profit figure receives the editorial serif role; labels, controls, and supporting data remain DM Sans.
+- Motion is limited to press feedback and small object responses. No pointer-following effects, gratuitous glow, or animated card entrances.
+- The existing storefront, landscape, moon, owner motif, palette, and navigation remain the identity anchors.
