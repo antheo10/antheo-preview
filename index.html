@@ -5085,10 +5085,10 @@ UI.deckCards = () => {
   return cards.filter(c => !UI.hidden('deck_' + c.id)).sort((a, b2) => (b2.boost || 0) - (a.boost || 0) || a.ord - b2.ord);
 };
 S.advice = () => {
-  const p = UI.prefs(), sec = UI.advSec === 'actions' ? 'actions' : 'insights';
+  const p = UI.prefs(), sec = ['actions', 'recs'].includes(UI.advSec) ? UI.advSec : 'insights';
   const cards = UI.deckCards();
   const e = UI.app.eng(), ins = A.insights(e), pro = A.isPro(e);
-  const seg = `<div class="seg advseg ttabs" role="tablist">${[['insights', 'Insights'], ['actions', 'Actions']].map(([v, l]) => `<button role="tab" class="${sec === v ? 'on' : ''}" aria-selected="${sec === v}" data-a="advSec" data-v="${v}">${l}${v === 'actions' && p.actions.some(a => a.stage < 5) ? '<span class="bdg"></span>' : ''}</button>`).join('')}</div>`;
+  const seg = `<div class="seg advseg ttabs" role="tablist" aria-label="Advice sections">${[['insights', 'Insights'], ['recs', 'Recommendations'], ['actions', 'Actions']].map(([v, l]) => `<button role="tab" class="${sec === v ? 'on' : ''}" aria-selected="${sec === v}" data-a="advSec" data-v="${v}">${l}${v === 'actions' && p.actions.some(a => a.stage < 5) ? '<span class="bdg"></span>' : ''}</button>`).join('')}</div>`;
   let body = '';
   if (sec === 'insights') {
     UI.deckI = 0;
@@ -5434,7 +5434,7 @@ S.shop = () => {
     return `<button role="listitem" class="jar14${low ? ' low' : ''}${est ? ' est' : ''}" data-a="item" data-v="${x.i.id}" style="--f:${(f * 100).toFixed(0)}%" aria-label="${esc(x.i.name)}: ${esc(A.fqty(x.st.onHand, x.i.baseUnit))} in stock, ${esc(UI.daysWords(x.st.daysLeft, x.st.range))}${est ? ', estimated' : ''}${low ? ', runs out soon' : ''}"><span class="jb"><i></i></span><b>${esc(x.i.name)}</b><span>${est && !low ? 'About ' : ''}${days}</span><em>${esc(A.fqty(x.st.onHand, x.i.baseUnit))}</em></button>`; }).join('')}</div>`; })() : '';
   const stock = gdef.filter(([g]) => groups[g].length).map(([g]) => groups[g].map(itemRow).join('')).join('') + untracked.map(itemRow).join('');
   const stateWord = s => ({ not_set_up: 'Not added', not_applicable: 'Doesn’t apply', partial: 'Some added', complete: 'Complete' }[s]);
-  const costs = q.costSetup.filter(c => c.required || c.state !== 'not_set_up' || q.recurring.some(r => r.category === c.category)).map(c => { const rs = q.recurring.filter(r => r.category === c.category); return `<button class="rec cast" data-a="costCat" data-v="${c.category}"><span class="ci">${ic(UI.costIcon(c.category))}</span><span class="cx"><span class="t">${A.CATS[c.category]}</span><span class="cap ${c.required && (c.state === 'not_set_up' || c.state === 'partial') ? 'down' : 'muted'}">${rs.length ? rs.map(r => F(r.amount) + ' ' + ({ monthly: 'a month', weekly: 'a week', yearly: 'a year', per_open_day: 'per open day' }[r.frequency])).join(' + ') + ' · ' : ''}${stateWord(c.state)}</span></span>${ic('chevR', 's')}</button>`; }).join('');
+  const costs = q.costSetup.filter(c => c.required || c.state !== 'not_set_up' || q.recurring.some(r => r.category === c.category)).map(c => { const rs = q.recurring.filter(r => r.category === c.category); const freq = { monthly: 'a month', weekly: 'a week', yearly: 'a year', per_open_day: 'per open day' }; const lines = rs.map(r => `<span class="costline"><span class="costname">${esc(r.name || A.CATS[c.category])}</span><span class="costvalue num">${F(r.amount)} <i>${freq[r.frequency] || r.frequency}</i></span></span>`).join(''); return `<button class="rec cast costcat" data-a="costCat" data-v="${c.category}"><span class="ci">${ic(UI.costIcon(c.category))}</span><span class="cx"><span class="t">${A.CATS[c.category]}</span><span class="cap ${c.required && (c.state === 'not_set_up' || c.state === 'partial') ? 'down' : 'muted'}">${lines || `<span class="coststate">${stateWord(c.state)}</span>`}</span>${rs.length && c.state !== 'complete' ? `<span class="coststate">${stateWord(c.state)}</span>` : ''}</span>${ic('chevR', 's')}</button>`; }).join('');
   const chans = UI.app.s.all('Channel');
   const acc = q.accounts[0], reg = UI.reg();
   return `<div class="pane shop">${UI.topbar()}<div class="pagehead"><h1 class="rise">The cast of <span class="serif">${esc(b.name)}.</span></h1><p class="rise d1">${esc(A.TYPES[b.businessType].label)} · ${b.hours.is24h ? 'open 24 hours' : b.hours.open + '–' + b.hours.close}</p></div><div class="page">
@@ -5676,7 +5676,7 @@ S.business = () => {
         <button class="t21 t21s" data-a="go" data-t="shop" aria-label="Shop: ${nprod} things you sell${shopSt ? '. ' + esc(shopSt[1]) : ''}"><b class="t21n">Shop</b>${jars ? `<span class="t21j" aria-hidden="true">${jars}</span>` : `<span class="t21c">${nprod}</span>`}<span class="t21x ${shopSt ? 'red' : ''}">${shopSt ? esc(shopSt[1]) : `${nprod} on the menu`}</span></button>
         <button class="t21 t21w" data-a="go" data-t="qc" aria-label="Record: ${esc(recSt[1])}"><b class="t21n">Record</b><span class="t21d" aria-hidden="true">${days.join('')}</span><span class="t21x ${recSt[0]}">${esc(recSt[1])}</span><span class="t21p" aria-hidden="true">${ic('plus')}</span></button>
       </div>
-      <p class="auto17">On its own, Antheo reads your receipts and voice notes, works out costs and stock from your recipes, spots price changes, and checks whether what you changed worked.</p>
+      <p class="auto17">Record sales, purchases and running costs in one place. Antheo uses your records to work out margins, follow stock, compare supplier prices and show how the business changes over time.</p>
     </div></div>`;
 };
 
@@ -8004,4 +8004,17 @@ document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key =
 </script>
 
 
+
+<style id="antheo-consistency-fix">
+/* Shop costs: keep each recurring commitment readable as its own record. */
+.costcat .cx{min-width:0}
+.costcat .cap{display:flex;flex-direction:column;gap:5px;white-space:normal;overflow:visible;text-overflow:clip;margin-top:5px}
+.costline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;font-size:12.5px;line-height:17px}
+.costname{min-width:0;overflow-wrap:anywhere;color:var(--muted)}
+.costvalue{flex:none;text-align:right;color:var(--ink);font-weight:650}
+.costvalue i{font-style:normal;font-weight:450;color:var(--muted)}
+.coststate{font-size:11.5px;line-height:16px;color:var(--muted)}
+.costcat .cap.down .costname{color:var(--alert)}
+@media(max-width:360px){.costline{gap:7px;font-size:12px}.costvalue{font-size:11.5px}}
+</style>
 </body></html>
