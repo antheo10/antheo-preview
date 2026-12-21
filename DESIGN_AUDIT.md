@@ -65,3 +65,27 @@ The GitHub Pages deployment workflow is configured. A successful deployment run 
 - The prototype tester copy now distinguishes browser-local storage from the optional private account sync available in a supported host. It no longer says that nothing is shared in all cases.
 - Receipt image intake remains explicitly labelled as a simulation; the photo is displayed while a sample receipt is used to demonstrate the review flow.
 - Subscription plan switching remains a prototype simulation in the tester area, not billing or entitlement enforcement.
+
+
+## Visual-system audit and repair — 21 December 2026
+
+### Static findings
+- The page contained 57 separate style blocks, with a long sequence of overlapping visual revisions.
+- Typography declarations referenced legacy Gloock and Jost names even though the embedded font pair is Instrument Serif and DM Sans. This created inconsistent font resolution and visual hierarchy.
+- The mobile navigation was changed to an inset width below 390px while the app frame and content remained full width, producing inconsistent horizontal alignment.
+- A late quality layer made section headings and rows wrap broadly, which could misalign headings, controls and data.
+- Buttons inherited multiple incompatible treatments: square corners, pill corners, different heights, uppercase tracking and local overrides.
+- Motion had accumulated across staggered text, animated charts, object fills, blur/translate entrances, view transitions and pointer-position decoration.
+- The decorative pointer-tracking layer used a MutationObserver and pointermove handler without improving a business task.
+
+### Repairs applied
+- Added a final, explicit visual system that resolves all legacy type aliases to the embedded Instrument Serif + DM Sans pair.
+- Re-established shared content gutters and aligned section headings, cards, rows, page headers and bottom navigation to the 430px app frame.
+- Normalised primary, secondary, destructive and quiet button styles, control radii, touch targets and focus visibility.
+- Removed decorative gradients from key card surfaces and returned them to flat navy/forest/ivory fields.
+- Reduced motion to short state feedback and a restrained screen fade; removed decorative stagger/blur/chart animations and pointer tracking.
+- Kept the existing business engine, screen information architecture, data and navigation actions unchanged.
+
+### Verification status
+- The source validator checks HTML metadata, inline JavaScript syntax, CSS block balance, font aliases, reduced-motion support and presence of this final visual layer.
+- A successful source check does not prove visual alignment in Safari or Chromium. Browser screenshots and interaction checks at 320px, 360px, 390px and desktop remain a required final gate. Do not describe the interface as fully browser-verified until that gate has been completed.
