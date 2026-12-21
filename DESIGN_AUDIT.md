@@ -98,3 +98,10 @@ The global visual override introduced in the previous visual repair caused regre
 The override has been removed in full. This restores the original page-specific visual rules and theme tokens rather than imposing a global paper background, global typography substitutions, forced non-wrapping rows, and a one-size-fits-all navigation layout across screens with different structures.
 
 The decorative pointer-tracking script remains removed. No new global layout override is being added in this correction. Re-run the source checks and complete browser-based mobile visual QA before making further design changes.
+
+
+## Typography cascade correction — 21 December 2026
+
+The first canonical typography layer was inserted before later legacy style blocks, so its aliases could still be overridden. That placement was incorrect. The layer has now been moved to the final position in the document's style cascade, immediately before the closing body tag. The final layer explicitly maps `--serif` and `--cover` to the embedded Instrument Serif face, and `--jost` and `--display` to DM Sans. The source validator now checks that this is the last style block and that both font roles and all aliases are present.
+
+The embedded Gloock and Jost font-face declarations remain in the file as legacy assets; they are not intended to be used by live components. This is a cascade-level correction, not proof of actual rendered font appearance. Safari/iOS screenshots and computed-font inspection are still required.

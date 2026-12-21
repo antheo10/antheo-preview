@@ -24,7 +24,7 @@ One family pair only:
 - **Instrument Serif**: editorial headlines, selected story moments, and restrained italic emphasis.
 - **DM Sans**: navigation, body copy, controls, labels, tables, and data.
 
-Legacy font aliases `--cover`, `--jost`, and `--display` must resolve to this pair. Do not introduce a third display family. Use tabular numerals for comparable financial values.
+Legacy font aliases `--serif`, `--cover`, `--jost`, and `--display` must resolve to this pair. The final canonical type layer must be placed after every legacy style block so later CSS cannot silently override it. Gloock and Jost may remain embedded for historical compatibility, but no live component may request them. Use tabular numerals for comparable financial values.
 
 ## Colour semantics
 
@@ -51,13 +51,16 @@ Never communicate status through colour alone. Pair colour with a label, icon, o
 ## Motion
 
 Motion explains continuity, hierarchy, and state. It must not become decoration.
-- Micro feedback: approximately 120–180ms.
-- Navigation/state transitions: approximately 300–340ms.
-- Object/story transitions: approximately 380–700ms.
-- Use one easing vocabulary already defined by the project tokens.
+- **Immediate feedback:** 90–120ms for pressed/selected feedback. Frequent controls should feel instant.
+- **Micro transitions:** 140–180ms for toggles, disclosure, and local state changes.
+- **Navigation:** 280–340ms for screen changes; preserve scroll and context.
+- **Story/object transitions:** 380–560ms only when the same business object visibly travels or changes state.
+- Use the shared `--ease` curve. Avoid mixing spring, bounce, blur, and linear easing without a specific physical reason.
+- One focal motion per screen. No simultaneous decorative entrances on every card or row.
+- Prefer opacity and transform; do not animate layout dimensions or expensive filters.
 - Do not animate financial values again when the same value moves between screens.
 - Never make a user wait for a decorative sequence before they can act.
-- Honour `prefers-reduced-motion`.
+- Honour `prefers-reduced-motion` by removing non-essential movement, not merely slowing it.
 
 ## Voice and AI interaction
 
@@ -91,3 +94,26 @@ Before adding a component or screen:
 6. Remove obsolete CSS/JS only after confirming no live screen or interaction depends on it.
 
 Do not add a new font, colour, radius scale, shadow style, navigation pattern, or motion system without updating this document and explaining why the existing system cannot serve the need.
+
+
+## Finish standard
+
+A screen is not finished because it is attractive in isolation. It must pass these checks:
+- **Composition:** one clear focal point, deliberate negative space, consistent optical edges, no unexplained empty masthead or clipped content.
+- **Typography:** one editorial voice and one interface voice; deliberate line breaks; no fallback font surprises; figures align when compared.
+- **Shape:** use the existing radius scale with consistent nesting; square or sharp-edged elements are reserved for the storybook's intentional geometric motifs, not applied randomly.
+- **Motion:** each animation has a user-facing purpose, correct origin, stable surrounding layout, reversible interruption, and reduced-motion behavior.
+- **States:** empty, partial, loading, error, success, disabled and focus states are designed, not improvised.
+- **Phone QA:** inspect 320, 360, 390 and 430 CSS-pixel widths; check safe areas, keyboard, scrolling, sticky navigation, and long business/product names.
+- **Restraint:** remove any ornament that does not reinforce the shop storyworld or explain a business state.
+
+## Cinematic material pass
+
+The cinematic reference informs material and interaction craft, not a replacement brand identity. The implementation keeps the existing midnight/ivory shop storyworld and business-first hierarchy.
+
+- Atmosphere stays in the scene and shell: restrained ambient light, soft depth, and a translucent top bar.
+- Translucency is selective: bottom navigation, contextual controls, and the Ask composer. Reading surfaces remain legible and primarily opaque.
+- Navy financial surfaces use quiet layered depth and a fine inner highlight; flat reading cards retain their paper character.
+- The Today profit figure receives the editorial serif role; labels, controls, and supporting data remain DM Sans.
+- Motion is limited to press feedback and small object responses. No pointer-following effects, gratuitous glow, or animated card entrances.
+- The existing storefront, landscape, moon, owner motif, palette, and navigation remain the identity anchors.
