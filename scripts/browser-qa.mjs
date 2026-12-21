@@ -36,9 +36,10 @@ try {
       else await page.locator('[data-a="tab"][data-v="advice"]').click();
     }],
     ['Shop', async () => {
-      const target = page.locator('[data-a="go"][data-t="shop"]').first();
-      if (await target.count()) await target.click();
-      else await page.locator('[data-a="tab"][data-v="shop"]').click();
+      // Shop is intentionally a destination inside Business, not a primary nav tab.
+      await page.locator('.nav3 button[data-v="business"]').click();
+      await page.locator('[data-a="go"][data-t="shop"]').first().waitFor({ state: 'visible', timeout: 10000 });
+      await page.locator('[data-a="go"][data-t="shop"]').first().click();
     }],
     ['Log / Add', async () => page.locator('.nav3 button[data-v="log"]').click()]
   ];
