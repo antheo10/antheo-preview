@@ -7999,37 +7999,327 @@ ACT.rcpt29 = el => { const id = el.dataset.v;
 document.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.dataset && ev.target.dataset.a === 'fig29') { ev.preventDefault(); ACT.fig29(ev.target); } });
 })();
 
-/* Scrolltide-inspired interaction layer — visual-only; no changes to business records. */
-(function(){
- 'use strict';
- const root=document.getElementById('root');
- if(!root || window.__antheoStoryMotion) return;
- window.__antheoStoryMotion=true;
- const reduce=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let raf=0;
- const decorate=()=>{
-   const nav=root.querySelector('.nav3');
-   if(nav){
-     nav.querySelectorAll('.tab').forEach(t=>{
-       const active=t.classList.contains('on');
-       t.setAttribute('data-active',active?'true':'false');
-     });
-   }
-   root.querySelectorAll('.att .pri.urgent').forEach(n=>n.closest('.att')?.classList.add('story-frost'));
-   root.querySelectorAll('.pane.business .card,.pane.shop .card,.pane.report .card').forEach(n=>n.classList.add('story-folder'));
- };
- const observer=new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;decorate();});});
- observer.observe(root,{childList:true,subtree:true});
- decorate();
- document.addEventListener('pointermove',e=>{
-   if(reduce() || !e.isPrimary) return;
-   const hero=document.querySelector('.pane.today .hero');
-   if(!hero)return;
-   const r=hero.getBoundingClientRect();
-   hero.style.setProperty('--story-x',Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%');
-   hero.style.setProperty('--story-y',Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))+'%');
- },{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){root.querySelectorAll('.orb').forEach(n=>n.style.animationPlayState='paused');}else{root.querySelectorAll('.orb').forEach(n=>n.style.animationPlayState='');}});
-})();
 
-</script></body></html>
+
+</script>
+<style id="antheo-visual-finish">
+/* Antheo visual finish — consolidate the live visual language without changing business logic. */
+:root {
+  --serif: "Instrument Serif", Georgia, serif !important;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  --cover: var(--serif) !important;
+  --jost: var(--sans) !important;
+  --display: var(--sans) !important;
+  --paper: #F7F3E9;
+  --ivory: #F1E8D8;
+  --navy: #17243D;
+  --forest: #426B53;
+  --brass: #B49355;
+  --line: #DED8CB;
+}
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: #111A2B !important;
+  color: var(--navy);
+  overflow-x: hidden;
+}
+body, body button, body input, body select, body textarea {
+  font-family: var(--sans) !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#root {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  overflow-x: clip;
+  background: var(--navy);
+}
+.pane {
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+.pane .page {
+  width: 100%;
+  box-sizing: border-box;
+  padding-left: clamp(16px, 4.8vw, 22px) !important;
+  padding-right: clamp(16px, 4.8vw, 22px) !important;
+  padding-bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+  background: var(--paper);
+  color: var(--navy);
+}
+.pane .pagehead {
+  padding-left: clamp(16px, 4.8vw, 22px) !important;
+  padding-right: clamp(16px, 4.8vw, 22px) !important;
+}
+.pane .page > * { min-width: 0; }
+.pane .page > .sec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.pane .sec h2 {
+  min-width: 0;
+  font: 400 22px/1.12 var(--serif) !important;
+  letter-spacing: -.012em !important;
+  color: var(--navy);
+}
+.pane .sec .link { flex: 0 0 auto; white-space: nowrap; }
+.pane .row {
+  min-width: 0;
+  flex-wrap: nowrap !important;
+}
+.pane .row > * { min-width: 0; }
+.pane .card:not(.navy):not(.forest):not(.p12) {
+  border-radius: 16px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 2px 8px rgba(23,36,61,.045) !important;
+}
+.pane .card.navy {
+  background: var(--navy) !important;
+  background-image: none !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+.pane .card.forest {
+  background: #355B47 !important;
+  background-image: none !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+.pane .tile2.kept {
+  background: var(--navy) !important;
+  background-image: none !important;
+}
+.pane .tile2.kept.neg { background: #6B3030 !important; }
+.sheet.dark {
+  background: var(--navy) !important;
+  background-image: none !important;
+}
+
+/* One consistent type system: editorial serif for story moments; DM Sans for everything functional. */
+body .pane :is(.pagehead h1, h1.story, .pane h1, .sheet h2, .det10 h2, .firstday h3, .arrline, .ins14 .ih, .mean, .means10, .transcript, .aisay, .tagline) {
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.012em !important;
+  text-shadow: none !important;
+}
+body .pane :is(.pagehead h1, h1.story, .pane h1) {
+  font-size: clamp(32px, 8vw, 40px) !important;
+  line-height: 1.04 !important;
+  text-wrap: balance;
+}
+body .pane :is(.pbv, .big10, .bigfig, .p12fig, .t21f, .t21c, .figure) {
+  font-family: var(--serif) !important;
+  font-weight: 400 !important;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -.02em !important;
+}
+body .pane :is(.kick, .kicker, .sech, .lv2, .dmeta, .t21n, .p12k, .lbl, .cap, .pbk, .pbm, .pbs, .pbl) {
+  font-family: var(--sans) !important;
+}
+body .pane .serif { font-family: var(--serif) !important; }
+
+/* Controls share one shape, weight, and interaction language. */
+body .pane .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px !important;
+  height: auto !important;
+  padding: 12px 18px !important;
+  border-radius: 12px !important;
+  font: 600 14px/1.2 var(--sans) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: normal;
+  text-align: center;
+  box-shadow: none !important;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 120ms ease, opacity 150ms ease !important;
+}
+body .pane .btn:not(.sec):not(.ghost):not(.danger):not(.light):not(.glass) {
+  background: var(--forest) !important;
+  color: #fff !important;
+}
+body .pane .btn.sec {
+  background: transparent !important;
+  color: var(--navy) !important;
+  border: 1px solid rgba(23,36,61,.24) !important;
+}
+body .pane .btn.ghost {
+  background: transparent !important;
+  color: var(--forest) !important;
+}
+body .pane .btn.danger {
+  background: transparent !important;
+  color: #963D3D !important;
+  border: 1px solid currentColor !important;
+}
+body .pane .btn.light {
+  background: var(--ivory) !important;
+  color: var(--navy) !important;
+}
+body .pane .btn:active { transform: translateY(1px) !important; }
+body .pane .btn:disabled,
+body .pane .btn[disabled] { opacity: .42 !important; cursor: not-allowed; }
+body .pane .seg,
+body .pane .mini,
+body .pane .rseg {
+  border-radius: 10px !important;
+}
+body .pane .seg button,
+body .pane .rseg button,
+body .pane .mini button {
+  border-radius: 8px !important;
+  font-family: var(--sans) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+body .pane input,
+body .pane select,
+body .pane textarea {
+  min-height: 46px;
+  border-radius: 10px !important;
+  font: 400 16px/1.35 var(--sans) !important;
+}
+
+/* The navigation is aligned to the app frame, not inset differently on small phones. */
+body .nav3 {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 100% !important;
+  max-width: 430px !important;
+  height: calc(70px + env(safe-area-inset-bottom)) !important;
+  padding: 7px 6px calc(7px + env(safe-area-inset-bottom)) !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-around !important;
+  gap: 2px;
+  background: var(--paper) !important;
+  border-top: 1px solid var(--line) !important;
+  box-shadow: 0 -8px 22px rgba(23,36,61,.07) !important;
+}
+body .nav3 .tab {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 54px !important;
+  height: 54px !important;
+  padding: 4px 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #687064 !important;
+  font: 600 10.5px/1.1 var(--sans) !important;
+  letter-spacing: .01em !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+body .nav3 .tab > svg.i { width: 19px !important; height: 19px !important; }
+body .nav3 .tab.on {
+  background: rgba(23,36,61,.075) !important;
+  color: var(--navy) !important;
+}
+body .nav3 .tab.on::before,
+body .nav3 .tab.on::after { display: none !important; }
+body .nav3 .logtab .lplus,
+body .nav3 .logtab.on .lplus {
+  position: static !important;
+  top: auto !important;
+  width: 36px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 10px !important;
+  background: var(--forest) !important;
+  color: #fff !important;
+  transform: none !important;
+}
+body .nav3 .logtab > span:last-child { margin: 0 !important; }
+
+/* Motion is functional and short. Remove decorative stagger, blur, pointer tracking and overshoot. */
+body .pane :is(.rise, .fadein, .w21) {
+  animation: none !important;
+  filter: none !important;
+}
+body .pane :is(.b12 i, .jar14 .jb i, .b21 .t21bars i::before, .b21 .j21 i, .b21 .d21) {
+  animation: none !important;
+  filter: none !important;
+}
+body .pane .card,
+body .pane button,
+body .pane a,
+body .nav3 .tab {
+  transition-duration: 150ms !important;
+}
+body .pane .card:hover,
+body .pane .t21:hover { transform: none !important; }
+body .sheet { transition-duration: 260ms !important; }
+body .scrim,
+body .qc-scrim { transition-duration: 180ms !important; }
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(fig30),
+::view-transition-group(rcpt30) {
+  animation-duration: 180ms !important;
+  animation-timing-function: cubic-bezier(.2,.75,.25,1) !important;
+}
+::view-transition-old(root) { animation-name: antheoFadeOut !important; }
+::view-transition-new(root) { animation-name: antheoFadeIn !important; }
+@keyframes antheoFadeOut { to { opacity: 0; } }
+@keyframes antheoFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Clear keyboard focus and comfortable tap targets. */
+body :where(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--brass) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 2px var(--paper) !important;
+}
+body .pane :where(button, a, [role="button"]) { touch-action: manipulation; }
+body .pane :where(.iconbtn, .glassbtn, .mic, .back, .skip) {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 390px) {
+  body .pane .page { padding-left: 16px !important; padding-right: 16px !important; }
+  body .pane .pagehead { padding-left: 16px !important; padding-right: 16px !important; }
+  body .nav3 { width: 100% !important; }
+  body .nav3 .tab { font-size: 10px !important; gap: 3px !important; }
+}
+@media (max-width: 340px) {
+  body .pane .page { padding-left: 13px !important; padding-right: 13px !important; }
+  body .nav3 .tab { font-size: 9.5px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+</style>
+
+</body></html>
