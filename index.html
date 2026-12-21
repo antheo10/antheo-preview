@@ -1332,6 +1332,57 @@ textarea {
 }
 </style>
 
+
+<style id="antheo-bottom-navigation-repair">
+/* One consistent, edge-to-edge bottom navigation on every screen. */
+.nav3{
+  position:fixed!important;
+  left:0!important;right:0!important;bottom:0!important;
+  width:100%!important;max-width:none!important;
+  height:calc(64px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+  padding:0 12px env(safe-area-inset-bottom)!important;
+  border:0!important;
+  border-top:1px solid rgba(180,147,85,.42)!important;
+  border-radius:0!important;
+  background:#17243D!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  overflow:visible!important;
+}
+.nav3 .tab{
+  height:64px!important;
+  max-width:143px!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.nav3 .tab.on::before{display:none!important;content:none!important}
+.nav3 .tab.on::after{
+  top:auto!important;bottom:7px!important;
+  width:5px!important;height:5px!important;
+  border-radius:50%!important;background:#B49355!important;
+}
+.nav3 .logtab{
+  flex:0 0 92px!important;
+  color:rgba(243,240,232,.8)!important;
+}
+.nav3 .logtab .lplus{
+  top:5px!important;left:50%!important;
+  width:40px!important;height:34px!important;
+  margin-left:-20px!important;
+  border-radius:0!important;
+  background:#B49355!important;color:#17243D!important;
+  box-shadow:none!important;
+}
+.nav3 .logtab>span:last-child{margin-top:36px!important}
+.nav3 .logtab.on::after,.nav3 .logtab.trayon::after{display:none!important}
+@media(max-width:370px){
+  .nav3{padding-left:6px!important;padding-right:6px!important}
+  .nav3 .logtab{flex-basis:76px!important}
+}
+</style>
+
 </head>
 <style>
 /* ===== v4 full-bleed editorial layer (16 Dec plan v3): square geometry, type as architecture, semantic colour =====
