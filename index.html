@@ -4572,7 +4572,7 @@ UI.startOnboarding = opts => {
   const guess = A.COUNTRIES.find(c => c[3] === tz) || A.COUNTRIES[0];
   UI.app = null; UI._lastTab = null; document.documentElement.classList.remove('noworld');
   let saved = null; if (opts && opts.resume) { try { saved = JSON.parse(UI.ad.get(DRAFT) || 'null'); } catch (e) {} } else UI.obClear();
-  UI.ob = { step: 'welcome', d: { owner: '', name: '', type: 'cafe', desc: '', country: guess[0], tax: 'none', hours: { open: '08:00', close: '21:00', is24h: false, days: [0, 1, 2, 3, 4, 5, 6] }, challenges: [], q2: null, free: '' }, ai: { state: 'waiting', q: 0, said: '', transcript: '' }, intro: true };
+  UI.ob = { step: 'welcome', d: { owner: '', name: '', type: 'cafe', desc: '', country: guess[0], tax: 'none', hours: { open: '08:00', close: '21:00', is24h: false, days: [0, 1, 2, 3, 4, 5, 6] }, challenges: [], q2: null, free: '' }, ai: { state: 'waiting', q: 0, said: '', transcript: '' }, intro: false };
   W.mount(); W.biz = null; W.st.prof = W.defaultProfile(); W.setSign(''); W.setOpen(false, true); W.st.keeper = 1;
   W.st.shopOp = 1; W.st.shopScale = 1; W.st.rise = 0; W.st.plot = 0; W.st.star = 1; W.st.flare = 0;
   W.setArchetype('cafe'); W.setCue(null); W.setDisplay(0); W.setTag('');
@@ -4582,7 +4582,7 @@ UI.startOnboarding = opts => {
     Object.assign(UI.ob, { d: Object.assign(UI.ob.d, saved.d), menu: saved.menu, menuType: saved.menuType, menuCur: saved.menuCur, beliefs: saved.beliefs || undefined, intro: false });
     UI.ob.step = saved.step; UI.obWorld(true); UI.render(); if (saved.step === 'voice') UI.starToOrb(true); return;
   }
-  UI.render(); UI.act1();
+  UI.render();
 };
 const stepIdx = s => STEPS.indexOf(s);
 const realHour = () => { const c = A.COUNTRIES.find(x => x[0] === UI.ob.d.country) || A.COUNTRIES[0]; const n = A.nowIn(c[3]); const [h, m] = n.time.split(':').map(Number); return h + m / 60; };
@@ -6714,12 +6714,19 @@ document.addEventListener('keydown', ev => {
 /* a returning owner sees the short version: the mark dissolves straight into the current sky at the shop (0.6 s) */
 UI.returnMark = () => { if (UI.reduced()) return; const ov = document.createElement('div'); ov.className = 'act1 ret'; ov.innerHTML = UI.mark(150, 'act1mark'); document.body.appendChild(ov); requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('done'))); setTimeout(() => ov.remove(), 800); };
 UI.boot = () => {
-  UI.world.mount();
+  // Render immediately. Fonts and cloud sync must never block the first usable screen.
   const t = UI.ad.get('antheo2:time'); if (t) A.timeOverride = { time: t };
   const cur = UI.ad.get('antheo2:current');
-  // the first animation waits for the type to load (at most 1.5 s), so nothing jumps mid-reveal
-  const go = () => { if (UI._booted) return; UI._booted = true; document.documentElement.classList.add('booted'); if (cur && UI.ad.get('antheo2:ops:' + cur)) { UI.returnMark(); UI.openBiz(cur); const h = (location.hash || '').slice(1); if (['advice', 'log', 'report', 'shop', 'business'].includes(h)) { UI.tab = h; UI.render(); } } else UI.startOnboarding({ resume: true }); };
-  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => { go(); UI.cloudInit(); });
+  UI._booted = true;
+  document.documentElement.classList.add('booted');
+  if (cur && UI.ad.get('antheo2:ops:' + cur)) {
+    UI.openBiz(cur);
+    const h = (location.hash || '').slice(1);
+    if (['advice', 'log', 'report', 'shop', 'business'].includes(h)) { UI.tab = h; UI.render(); }
+  } else UI.startOnboarding({ resume: true });
+  // Non-critical work starts only after the first paint.
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 120));
+  idle(() => { if (document.fonts && document.fonts.ready) document.fonts.ready.catch(() => {}); UI.cloudInit(); });
   setInterval(() => { if (UI.app && !UI._sheet && UI.tab === 'today') { UI.app._e = null; UI.render(); } }, 60000);
 };
 })();
@@ -8356,4 +8363,29 @@ body{color:var(--ivory)}
 }
 
 </style>
-</body></html>
+<style id="antheo-first-paint-redesign">
+/* 23 Dec 2026 — real mobile hierarchy and first-paint corrections */
+html,body{background:#101b30}
+#world{contain:paint}
+.welcomeob .obmain{padding:clamp(34px,8vh,76px) 28px 20px!important}
+.welcomeob .lockup{margin-bottom:12px}
+.welcomeob .wordmark{font-size:clamp(48px,13vw,64px)!important;line-height:.98!important;letter-spacing:-.055em!important}
+.welcomeob .tagline{font:italic 25px/1.15 var(--serif)!important;letter-spacing:-.02em}
+.welcomeob .lede{max-width:300px!important;font-size:14px!important;line-height:1.55!important}
+.welcomeob .obfoot{padding:18px 24px max(24px,env(safe-area-inset-bottom))!important;gap:10px}
+.welcomeob .obfoot .btn{min-height:52px!important;border-radius:4px!important}
+.pane.today.v10{background:#101b30!important}
+.today.v10 .stage10{height:clamp(112px,19vh,190px)!important}
+.today.v10 .page.p10{position:relative!important;max-width:620px!important;margin:0 auto!important;padding:0 22px calc(112px + env(safe-area-inset-bottom))!important;background:#F2EBDD!important;color:#17243D!important;border-radius:0!important}
+.today.v10 .tp10{margin:0 -22px 24px!important;padding:30px 24px 28px!important;background:#172A43!important;color:#F4EBDD!important;border-top:1px solid rgba(180,147,85,.7)}
+.today.v10 .k10{font:italic 21px/1.2 var(--serif)!important;color:#D8C9A9!important;letter-spacing:0!important}
+.today.v10 .big10{font:400 clamp(48px,13vw,68px)/1.02 var(--sans)!important;letter-spacing:-.065em!important;color:#F7F0E4!important;margin:10px 0 4px!important}
+.today.v10 .big10 .rp{font-size:.36em!important;letter-spacing:0!important;vertical-align:baseline!important}
+.today.v10 .q10{font-size:12px!important;line-height:1.55!important;color:rgba(244,235,221,.72)!important}
+.today.v10 .st10{max-width:34ch;font:italic 17px/1.45 var(--serif)!important;color:#E2D5BD!important}
+.today.v10 .needs10{padding:0!important;margin:22px 0!important}
+.today.v10 .needs10 .att{padding:16px 0!important;border-bottom:1px solid rgba(23,36,61,.16)!important}
+.today.v10 .wk10{margin:22px 0 0!important;padding:18px 0!important;border-top:1px solid rgba(23,36,61,.22)!important;border-bottom:1px solid rgba(23,36,61,.22)!important;background:transparent!important}
+@media(min-width:700px){.today.v10 .page.p10{padding-left:36px!important;padding-right:36px!important}.today.v10 .tp10{margin-left:-36px!important;margin-right:-36px!important;padding-left:38px!important;padding-right:38px!important}}
+@media(prefers-reduced-motion:reduce){.welcomeob *{animation:none!important;transition:none!important}}
+</style></body></html>
