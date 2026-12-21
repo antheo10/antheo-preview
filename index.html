@@ -1383,6 +1383,30 @@ textarea {
 }
 </style>
 
+
+<style id="antheo-business-polish">
+/* Business overview: one type system and no clipped/overlapping header copy. */
+.pane.business{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.pane.business .topbar .bn,
+.pane.business .topbar .proto,
+.pane.business .t21n,
+.pane.business .t21k,
+.pane.business .t21x,
+.pane.business .auto17{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.pane.business .t21h{font:400 17px/1.22 Gloock,Georgia,"Times New Roman",serif!important;letter-spacing:0!important}
+.pane.business .bx14t{font:400 clamp(36px,9vw,42px)/1.04 Gloock,Georgia,"Times New Roman",serif!important;letter-spacing:-.02em!important;max-width:100%;overflow-wrap:anywhere}
+.pane.business .topbar{position:relative;z-index:5;min-width:0}
+.pane.business .topbar .brandmark{min-width:0;max-width:100%}
+.pane.business .topbar .bwrap{min-width:0;max-width:calc(100vw - 110px)}
+.pane.business .topbar .bn{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0!important}
+.pane.business .pagehead{overflow:hidden}
+@media(max-width:390px){
+  .pane.business .page{padding-left:16px;padding-right:16px}
+  .pane.business .bx14t{font-size:36px!important}
+  .pane.business .t21h{font-size:16px!important}
+}
+</style>
+
 </head>
 <style>
 /* ===== v4 full-bleed editorial layer (16 Dec plan v3): square geometry, type as architecture, semantic colour =====
@@ -3576,7 +3600,7 @@ A.alerts = e => {
   const out = [], t = e.today;
   e.items.forEach(it => {
     if (!it.tracked) return; const st = e.stock(it.id);
-    if (st.needsCount) { out.push({ kind: 'alert', id: 'count_' + it.id, urgency: 'today', rank: 0, name: it.name, text: `${it.name} shows less than zero`, detail: 'Something wasn’t logged. A quick count puts it right.', fact: { metricId: 'stock_on_hand', value: st.onHand, unit: it.baseUnit }, action: { label: 'Count stock', target: 'log/count' }, sources: [] }); return; }
+    if (st.needsCount) { out.push({ kind: 'alert', id: 'count_' + it.id, urgency: 'today', rank: 0, name: it.name, text: `${it.name} stock is below zero`, detail: `Your records show ${A.fqty(st.onHand, it.baseUnit)}. Count the stock to correct the balance.`, fact: { metricId: 'stock_on_hand', value: st.onHand, unit: it.baseUnit }, action: { label: 'Count stock', target: 'log/count' }, sources: [] }); return; }
     if (st.onHand === null || !st.mean) return;
     const dl = st.daysLeft !== null ? st.daysLeft : st.range ? st.range[0] : null; if (dl === null) return;
     const arrive = st.order ? A.diff(t, st.order.arrives) : 1; // stock only matters until the next delivery can arrive
