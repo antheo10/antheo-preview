@@ -105,3 +105,12 @@ The decorative pointer-tracking script remains removed. No new global layout ove
 The first canonical typography layer was inserted before later legacy style blocks, so its aliases could still be overridden. That placement was incorrect. The layer has now been moved to the final position in the document's style cascade, immediately before the closing body tag. The final layer explicitly maps `--serif` and `--cover` to the embedded Instrument Serif face, and `--jost` and `--display` to DM Sans. The source validator now checks that this is the last style block and that both font roles and all aliases are present.
 
 The embedded Gloock and Jost font-face declarations remain in the file as legacy assets; they are not intended to be used by live components. This is a cascade-level correction, not proof of actual rendered font appearance. Safari/iOS screenshots and computed-font inspection are still required.
+
+
+## Dramatic visual overhaul — 22 December 2026
+
+- Re-composed Today around a dark editorial profit feature and a clearly separated attention area.
+- Rebuilt the Business overview into an asymmetric operational tile layout.
+- Unified page headers, section titles, list rows, action controls, and bottom navigation across Report, Advice, Shop, and Log.
+- Kept the change visual-only; domain calculations and persistence code were not changed.
+- Automated source validation and deployed browser checks are still required. No claim is made here that a human visual/accessibility review has been completed.

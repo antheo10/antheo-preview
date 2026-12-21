@@ -72,6 +72,9 @@ else pass('canonical editorial and interface font roles');
 if (!html.includes('prefers-reduced-motion: reduce')) fail('reduced-motion support is missing');
 else pass('reduced-motion support');
 
+if (!html.includes('Antheo dramatic overhaul — 22 Dec 2026')) fail('dramatic editorial overhaul layer is missing');
+else pass('dramatic editorial overhaul layer');
+
 
 if (html.includes('id="antheo-visual-finish"')) fail('temporary global visual override must not ship');
 else pass('temporary global visual override removed');

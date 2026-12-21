@@ -117,3 +117,8 @@ The cinematic reference informs material and interaction craft, not a replacemen
 - The Today profit figure receives the editorial serif role; labels, controls, and supporting data remain DM Sans.
 - Motion is limited to press feedback and small object responses. No pointer-following effects, gratuitous glow, or animated card entrances.
 - The existing storefront, landscape, moon, owner motif, palette, and navigation remain the identity anchors.
+
+
+## Dramatic editorial overhaul — 22 December 2026
+
+The interface has been re-composed around a clear night-shop / printed-ledger contrast. Today now gives the profit figure a dedicated dark editorial field, Business uses an asymmetrical set of operational tiles, and Report, Advice, Shop and Log share a consistent page grid, heading scale, control treatment and navigation. This is a visual layer only: it does not change business calculations, storage, capture, or AI capabilities. The original moonlit storefront world, navy/ivory/forest/brass palette, Instrument Serif + DM Sans pairing, and recurring shop objects remain the identity anchors.
