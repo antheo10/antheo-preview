@@ -8241,5 +8241,119 @@ body{
 @media(prefers-reduced-motion:reduce){
   .glassbtn:active,.nav3 .tab:active,.pane :is(.rec,.bxrow,.tlr,.mo19,.wk10,.sup15,.mi15,.lr,.setrow):active{transform:none}
 }
+
+/* Antheo dramatic overhaul — 22 Dec 2026 */
+/* The shop becomes the frame: a night-sky shell, a warm printed ledger, and one unmistakable focal point. */
+:root{
+  --paper:#F3EBDD;--ivory:#F3EBDD;--navy:#14243B;--ink:#17243D;
+  --brass:#B49355;--forest:#526E59;--rose:#C98F91;--hair:rgba(23,36,61,.16);
+}
+html,body{background:#0D1729}
+body{color:var(--ivory)}
+#root{min-height:100dvh}
+#root>.pane{background:#0D1729}
+.pane{isolation:isolate}
+.topbar{height:64px!important;padding:0 20px!important;background:#0D1729!important;border-bottom:1px solid rgba(243,235,221,.10)!important;box-shadow:none!important}
+.topbar .bn{font-size:15px!important;letter-spacing:.12em!important;text-transform:uppercase}
+.topbar .proto{font-size:9px!important;letter-spacing:.2em!important}
+.topbar .askpill.v4 .aorb{width:34px!important;height:34px!important;box-shadow:0 0 0 1px rgba(180,147,85,.55),0 0 0 5px rgba(180,147,85,.09)!important}
+.page{background:var(--paper)!important;color:var(--ink)!important;box-shadow:none!important}
+.page::before{display:none!important}
+.pagehead{padding:32px 24px 28px!important;min-height:0!important;background:#14243B!important;color:var(--paper)!important;border-bottom:1px solid rgba(180,147,85,.5)}
+.pagehead h1{font:400 clamp(40px,10vw,56px)/.98 var(--serif)!important;letter-spacing:-.025em!important;max-width:12ch}
+.pagehead p{font:400 13px/1.5 var(--sans)!important;color:rgba(243,235,221,.72)!important;letter-spacing:.015em}
+.pagehead .crumb{margin-bottom:18px!important;color:rgba(243,235,221,.78)!important}
+.page .sec{margin:28px 0 12px!important;padding:0 0 10px!important;border-bottom:1px solid var(--hair)!important}
+.page .sec h2{font:400 29px/1.05 var(--serif)!important;letter-spacing:-.015em!important}
+.page .sec h2 .serif{font-style:italic}
+.page .kicker,.page .meta,.page .hint{letter-spacing:.035em}
+.page .card{border-radius:3px!important;box-shadow:none!important;border:1px solid rgba(23,36,61,.13)!important;background:#F8F3E9!important}
+.page .card::before{display:none!important}
+.page .card.navy{background:#172A43!important;color:#F3EBDD!important;border-color:#172A43!important}
+.page .card.forest{background:#526E59!important;color:#F3EBDD!important;border-color:#526E59!important}
+.page .card.flat{background:#EAE0CF!important;border-color:transparent!important}
+.page .rec,.page .bxrow,.page .tlr,.page .mi15,.page .sup15{min-height:62px!important;padding-top:14px!important;padding-bottom:14px!important;border-color:var(--hair)!important}
+.page .rec .t,.page .mi15 .mn,.page .sup15 .sn{font:500 17px/1.2 var(--sans)!important}
+.page .rec .cap,.page .mi15 .ms{font-size:12px!important;line-height:1.45!important}
+.page .btn,.page .addbtn,.page .dcta{min-height:48px!important;border-radius:2px!important;letter-spacing:.04em!important;text-transform:none!important;font:600 13px/1.2 var(--sans)!important}
+.page .addbtn{border:1px solid var(--ink)!important;background:transparent!important;color:var(--ink)!important}
+.page .addbtn:active,.page .btn:active{transform:translateY(1px)}
+/* Today: an editorial front page, not a stack of dashboard widgets. */
+.today.v10 .page.p10{padding:0 22px 112px!important;background:var(--paper)!important;border:0!important}
+.today.v10 .tp10{position:relative;margin:0 -22px;padding:34px 24px 30px!important;background:#172A43!important;color:var(--paper)!important;border-bottom:4px solid var(--brass)}
+.today.v10 .tp10::before{content:"THE DAILY LEDGER";display:block;margin:0 0 26px;color:#C8B58E;font:600 9px/1 var(--sans);letter-spacing:.24em}
+.today.v10 .tp10 .st10{order:0!important;margin:0 0 22px!important;color:var(--paper)!important;font:italic 400 30px/1.05 var(--serif)!important;max-width:13ch}
+.today.v10 .tp10 .k10{color:rgba(243,235,221,.68)!important;font:600 10px/1.2 var(--sans)!important;letter-spacing:.18em!important;text-transform:uppercase}
+.today.v10 .tp10 .big10{font:400 clamp(54px,15vw,76px)/.96 var(--serif)!important;letter-spacing:-.045em!important;color:#F3EBDD!important;margin:10px 0 12px!important}
+.today.v10 .tp10 .big10.pos{color:#C6D7B9!important}
+.today.v10 .tp10 .big10.neg{color:#E7A4A0!important}
+.today.v10 .tp10 .big10 .rp{font:400 .42em/1 var(--serif)!important;color:#C8B58E!important;vertical-align:.55em!important}
+.today.v10 .tp10 .q10{color:rgba(243,235,221,.72)!important;font:400 12px/1.55 var(--sans)!important;max-width:34em}
+.today.v10 .tp10 .st10 b{color:#C8B58E!important}
+.today.v10 .tp10 .act10 .btn{background:var(--brass)!important;color:#14243B!important;border:0!important}
+.today.v10 .needs10{margin:0 -22px!important;padding:26px 0 28px!important;background:#0D1729!important;color:var(--paper)!important}
+.today.v10 .needs10 .n10h{padding:0 24px 10px!important}
+.today.v10 .needs10 .n10h h2{font:400 29px/1 var(--serif)!important;color:var(--paper)!important}
+.today.v10 .needs10 .n10h i{border-radius:2px!important;background:var(--brass)!important;color:#14243B!important}
+.today.v10 .deck10{padding:12px 22px 18px!important;gap:12px!important}
+.today.v10 .deck10 .dcard{border-radius:3px!important;box-shadow:none!important;border:1px solid rgba(243,235,221,.14)!important}
+.today.v10 .wk10{margin:24px 0 0!important;padding:18px 2px!important;border-color:rgba(23,36,61,.22)!important}
+.today.v10 .wk10 span{font-size:13px!important;letter-spacing:.02em}
+.today.v10 .wk10 b{font:400 23px/1 var(--serif)!important}
+.today.v10 .spacer.stage10{min-height:320px}
+/* Business: asymmetrical editorial tiles with distinct jobs, not four equal app cards. */
+.pane.business .page{padding:30px 22px 112px!important}
+.pane.business .bx14t{font:400 clamp(34px,9vw,48px)/.98 var(--serif)!important;letter-spacing:-.025em!important;margin:0 0 22px!important;max-width:12ch}
+.b21{grid-template-columns:1fr 1fr!important;gap:8px!important;margin:0 0 26px!important}
+.t21{border-radius:2px!important;padding:17px!important;min-height:174px!important;border:1px solid rgba(23,36,61,.10)!important}
+.t21r{min-height:238px!important;background:#172A43!important;color:var(--paper)!important;border-color:#172A43!important}
+.t21r .t21f{font:400 clamp(36px,10vw,48px)/1 var(--serif)!important}
+.t21a{background:#D9B7A8!important;min-height:238px!important}
+.t21s{background:#D9E0CF!important}
+.t21w{background:#E6DCC9!important;min-height:142px!important}
+.t21n{font-size:9px!important;letter-spacing:.2em!important}
+.t21k,.t21x{font-size:11px!important;line-height:1.45!important}
+.t21h{font:italic 400 19px/1.12 var(--serif)!important}
+.t21c{font:400 58px/1 var(--serif)!important}
+.t21p{border-radius:2px!important;width:40px!important;height:40px!important;background:#172A43!important;color:var(--paper)!important}
+.pane.business .auto17{max-width:34em;font:400 14px/1.65 var(--serif)!important;color:#536071!important}
+/* Report, Advice, Shop and Log share one typographic and spatial grammar. */
+.pane.report .pagehead,.pane.advice .pagehead,.pane.shop .pagehead,.pane.logp .pagehead{padding-top:30px!important}
+.pane.report .page,.pane.advice .page,.pane.shop .page,.pane.logp .page{padding:24px 22px 112px!important}
+.pane.advice{background:#0D1729!important}
+.pane.advice .pagehead{background:#0D1729!important}
+.pane.advice .page{background:var(--paper)!important}
+.pane.advice .dcard{border-radius:3px!important;box-shadow:none!important}
+.pane.report .rchart,.pane.report .card,.pane.shop .card,.pane.logp .card{border-radius:3px!important}
+.pane.report .bigfig,.pane.report .figure{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.035em}
+.pane.logp .l5hero{background:#172A43!important}
+.pane.logp .l5rh{padding-top:22px!important}
+.pane.shop .pagehead{background:#172A43!important}
+.pane.shop .pagehead h1{max-width:13ch!important}
+.pane.shop .page .sec{margin-top:32px!important}
+.pane.shop .shelf14,.pane.shop .menu15{border-color:var(--hair)!important}
+.nav3{height:76px!important;padding-bottom:env(safe-area-inset-bottom)!important;background:#0D1729!important;border-top:1px solid rgba(243,235,221,.14)!important;box-shadow:0 -10px 30px rgba(4,10,20,.18)!important}
+.nav3 .tab{color:rgba(243,235,221,.58)!important}
+.nav3 .tab.on,.nav3 .tab[aria-current="page"]{color:#E4C98D!important}
+.nav3 .tab .lab{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase}
+.nav3 .tab svg{stroke-width:1.6!important}
+@media(min-width:700px){
+ .today.v10 .page.p10,.pane.business .page,.pane.report .page,.pane.advice .page,.pane.shop .page,.pane.logp .page{max-width:760px!important;margin-left:auto!important;margin-right:auto!important;padding-left:38px!important;padding-right:38px!important}
+ .today.v10 .tp10{padding:46px 42px 40px!important}
+ .today.v10 .tp10 .big10{font-size:84px!important}
+ .b21{grid-template-columns:1.15fr .85fr!important}
+ .t21r{grid-row:span 2}
+}
+@media(max-width:360px){
+ .today.v10 .tp10{padding-left:19px!important;padding-right:19px!important}
+ .today.v10 .tp10 .big10{font-size:52px!important}
+ .pane.business .page,.pane.report .page,.pane.advice .page,.pane.shop .page,.pane.logp .page{padding-left:17px!important;padding-right:17px!important}
+ .b21{gap:6px!important}
+ .t21{padding:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .t21,.today.v10 .deck10 .dcard,.nav3 .tab{transition:none!important}
+}
+
 </style>
 </body></html>
