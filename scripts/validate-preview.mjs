@@ -63,5 +63,11 @@ else pass('single typography aliases');
 if (!html.includes('prefers-reduced-motion: reduce')) fail('reduced-motion support is missing');
 else pass('reduced-motion support');
 
+
+if (!html.includes('id="antheo-visual-finish"')) fail('final visual finish layer is missing');
+else pass('final visual finish layer');
+if (html.includes('Scrolltide-inspired interaction layer')) fail('decorative pointer-tracking layer should not ship');
+else pass('decorative pointer-tracking layer removed');
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log('Antheo preview checks passed.');
