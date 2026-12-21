@@ -64,8 +64,8 @@ if (!html.includes('prefers-reduced-motion: reduce')) fail('reduced-motion suppo
 else pass('reduced-motion support');
 
 
-if (!html.includes('id="antheo-visual-finish"')) fail('final visual finish layer is missing');
-else pass('final visual finish layer');
+if (html.includes('id="antheo-visual-finish"')) fail('temporary global visual override must not ship');
+else pass('temporary global visual override removed');
 if (html.includes('Scrolltide-inspired interaction layer')) fail('decorative pointer-tracking layer should not ship');
 else pass('decorative pointer-tracking layer removed');
 
