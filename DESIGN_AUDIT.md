@@ -89,3 +89,12 @@ The GitHub Pages deployment workflow is configured. A successful deployment run 
 ### Verification status
 - The source validator checks HTML metadata, inline JavaScript syntax, CSS block balance, font aliases, reduced-motion support and presence of this final visual layer.
 - A successful source check does not prove visual alignment in Safari or Chromium. Browser screenshots and interaction checks at 320px, 360px, 390px and desktop remain a required final gate. Do not describe the interface as fully browser-verified until that gate has been completed.
+
+
+## Correction — 21 December 2026
+
+The global visual override introduced in the previous visual repair caused regressions on the live mobile interface. The user-provided screenshots show dark-on-dark text, large empty areas, clipped page content and an overbearing navigation treatment. Those are not acceptable results.
+
+The override has been removed in full. This restores the original page-specific visual rules and theme tokens rather than imposing a global paper background, global typography substitutions, forced non-wrapping rows, and a one-size-fits-all navigation layout across screens with different structures.
+
+The decorative pointer-tracking script remains removed. No new global layout override is being added in this correction. Re-run the source checks and complete browser-based mobile visual QA before making further design changes.
