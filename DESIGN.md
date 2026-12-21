@@ -24,7 +24,7 @@ One family pair only:
 - **Instrument Serif**: editorial headlines, selected story moments, and restrained italic emphasis.
 - **DM Sans**: navigation, body copy, controls, labels, tables, and data.
 
-Legacy font aliases `--cover`, `--jost`, and `--display` must resolve to this pair. Do not introduce a third display family. Use tabular numerals for comparable financial values.
+Legacy font aliases `--serif`, `--cover`, `--jost`, and `--display` must resolve to this pair. The final canonical type layer must be placed after every legacy style block so later CSS cannot silently override it. Gloock and Jost may remain embedded for historical compatibility, but no live component may request them. Use tabular numerals for comparable financial values.
 
 ## Colour semantics
 
