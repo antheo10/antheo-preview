@@ -44,6 +44,7 @@ try {
   ];
 
   for (const [name, action] of screens) {
+    console.log('CHECK SCREEN ' + name);
     try {
       await action();
       await page.waitForTimeout(180);
@@ -54,9 +55,13 @@ try {
   }
 
   // Return to the main screen before measuring responsive layout.
+  // A fresh page preserves the demo data but clears transient sheets and modal state.
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.locator('.nav3 button[data-v="today"]').waitFor({ state: 'visible', timeout: 15000 });
   await page.locator('.nav3 button[data-v="today"]').click();
   await page.waitForTimeout(100);
   for (const width of widths) {
+    console.log('CHECK VIEWPORT ' + width);
     await page.setViewportSize({ width, height: 844 });
     await page.waitForTimeout(80);
     const layout = await page.evaluate(() => ({
@@ -93,6 +98,9 @@ try {
   check(consoleErrors.length === 0, 'no browser console errors' + (consoleErrors.length ? ': ' + consoleErrors.join(' | ') : ''));
 
   await context.close();
+} catch (error) {
+  console.error('BROWSER QA CRASH: ' + (error?.stack || error));
+  process.exitCode = 1;
 } finally {
   await browser.close();
 }
