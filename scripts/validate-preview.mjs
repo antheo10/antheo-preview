@@ -57,8 +57,17 @@ for (let i = 0; i < styles.length; i++) {
 if (styles.length && styles.every(m => balancedCss(m[1]))) pass('CSS block structure');
 
 if (!html.includes('id="antheo-quality-pass"')) fail('shared quality layer is missing');
-if (!html.includes('--cover: var(--serif)') || !html.includes('--jost: var(--sans)')) fail('legacy font aliases are not unified');
-else pass('single typography aliases');
+const craftStart = html.lastIndexOf('<style id="antheo-craft-system">');
+const craftEnd = html.indexOf('</style>', craftStart);
+const lastStyle = html.lastIndexOf('</style>');
+if (craftStart < 0 || craftEnd < 0 || craftEnd !== lastStyle) fail('canonical typography layer must be the final style block');
+else pass('canonical typography layer is last in cascade');
+
+const craftCss = craftStart >= 0 && craftEnd >= 0 ? html.slice(craftStart, craftEnd) : '';
+if (!craftCss.includes('--serif:"Instrument Serif"') || !craftCss.includes('--cover:var(--serif)') || !craftCss.includes('--jost:var(--sans)') || !craftCss.includes('--display:var(--sans)')) fail('legacy font aliases are not unified in the final cascade');
+else pass('Instrument Serif + DM Sans aliases');
+if (!craftCss.includes('font-family:var(--serif)!important') || !craftCss.includes('font-family:var(--sans)!important')) fail('canonical font roles are missing');
+else pass('canonical editorial and interface font roles');
 
 if (!html.includes('prefers-reduced-motion: reduce')) fail('reduced-motion support is missing');
 else pass('reduced-motion support');
